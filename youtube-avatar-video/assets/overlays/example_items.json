@@ -1,0 +1,26 @@
+[
+ {"type":"card","at":1.2,"until":6.1,"title":"On paper: fine","lines":[{"at":2.2,"html":"clicks ✓"},{"at":3.4,"html":"sign-ups ✓"},{"at":4.6,"html":"<em>nobody pays</em>"}]},
+ {"type":"pill","at":6.3,"until":8.15,"html":"Maybe it's <em>the headlines</em>"},
+ {"type":"card","at":16.4,"until":21.95,"title":"Google Ads for SaaS","lines":[{"at":18.2,"html":"for <b>years</b>"},{"at":19.4,"html":"headlines = where I use Claude <em>most</em>"}]},
+ {"type":"card","at":22.1,"until":26.4,"chip":"Claude","title":"Claude is…","lines":[{"at":22.3,"html":"great at <b>writing</b> headlines ✓"},{"at":23.8,"html":"<em>not great at picking what goes live</em>"}]},
+ {"type":"chips","at":26.6,"until":35.3,"chip":"In this video","items":[{"at":27.5,"t":"Find the weak headlines","cls":""},{"at":31.0,"t":"The prompt","cls":"dark"},{"at":33.1,"t":"The call I never hand over","cls":"accent"}]},
+ {"type":"split","at":35.34,"until":41.9,"lines":[
+    {"at":35.7,"html":"THE EXAMPLE","cls":"lab"},
+    {"at":36.0,"html":"NovaCRM","cls":"name","type":true},
+    {"at":38.0,"html":"CRM for small businesses","type":true},
+    {"at":40.0,"html":"Performance Max campaign","type":true},
+    {"at":41.0,"html":"MADE-UP COMPANY","cls":"stamp"}]},
+ {"type":"pill","at":62.5,"until":64.45,"html":"Both reports → <em>Claude</em>"},
+ {"type":"pill","at":86.6,"until":89.0,"big":true,"html":"The <em>positioning</em> line"},
+ {"type":"card","at":89.2,"until":94.5,"title":"Without it, Claude judges","lines":[{"at":90.0,"html":"how a headline <b>performs</b>"},{"at":93.1,"html":"<em>not who it brings in</em>"}]},
+ {"type":"card","at":112.0,"until":119.0,"title":"People who click “free”","lines":[{"at":114.8,"html":"sign up"},{"at":117.1,"html":"never pay"},{"at":118.2,"html":"<em>leave</em>"}]},
+ {"type":"pill","at":119.2,"until":122.8,"big":true,"html":"A <em>budget drain</em>"},
+ {"type":"pill","at":123.0,"until":125.8,"html":"Your call, <em>not Claude's</em>"},
+ {"type":"card","at":151.4,"until":155.4,"title":"Max 30 characters","lines":[{"at":153.2,"html":"Google's <b>headline limit</b>"}]},
+ {"type":"card","at":155.6,"until":162.35,"title":"The “avoid” line","lines":[{"at":157.9,"html":"stops Claude drifting back"},{"at":159.5,"html":"<em>to free-trial phrasing</em>"}]},
+ {"type":"chips","at":178.5,"until":182.3,"chip":"The split","items":[{"at":180.1,"t":"Claude drafts","cls":"dark"},{"at":181.2,"t":"I select","cls":"accent"}]},
+ {"type":"card","at":182.5,"until":188.4,"title":"50 headlines in 30 seconds","lines":[{"at":185.3,"html":"but which promise attracts"},{"at":186.5,"html":"<em>the wrong user?</em>"}]},
+ {"type":"pill","at":188.5,"until":189.05,"big":true,"html":"You do."},
+ {"type":"card","at":212.8,"until":219.8,"title":"Google Ads × Claude","lines":[{"at":213.5,"html":"<b>5 videos</b> · series complete"},{"at":216.5,"html":"every prompt in the description <em>↓</em>"}]},
+ {"type":"pill","at":220.9,"until":223.95,"html":"Subscribe for <em>more marketing</em>"}
+]

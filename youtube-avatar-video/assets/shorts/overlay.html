@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+:root{--ink:#1c1c1c;--accent:#E26D5A;--accent-soft:#FBE3DD}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:'DM Sans',sans-serif;color:var(--ink)}
+#chip{position:absolute;left:0;width:1080px;top:92px;text-align:center;opacity:0}
+#chip span{display:inline-flex;align-items:center;gap:12px;padding:10px 26px 10px 20px;border-radius:999px;border:3px solid var(--accent);font-weight:800;font-size:30px;background:#fff}
+#chip span::before{content:'';width:14px;height:14px;border-radius:50%;background:var(--accent)}
+#title{position:absolute;left:60px;width:960px;top:160px;height:190px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:66px;line-height:1.04;font-weight:800;letter-spacing:-0.03em;opacity:0}
+em{font-style:normal;color:var(--accent)}
+#cap{position:absolute;left:60px;width:960px;top:1468px;text-align:center;font-size:60px;line-height:1.16;font-weight:800;letter-spacing:-0.015em}
+#cap .w{display:inline-block}
+#cap .w.on{color:var(--accent)}
+#cap .w.past{color:var(--ink)}
+#cap .w.fut{color:#c7c7c7}
+#cta{position:absolute;left:90px;width:900px;top:1060px;background:#fff;border-radius:34px;padding:34px 40px;box-shadow:0 18px 50px rgba(0,0,0,.3);text-align:center;opacity:0}
+#cta .s{font-size:36px;font-weight:600;color:#6a6a6a}
+#cta .b{display:inline-flex;align-items:center;gap:16px;margin-top:20px;padding:20px 48px;border-radius:999px;background:var(--ink);color:#fff;font-size:52px;font-weight:800;letter-spacing:.01em}
+#cta .b::before{content:'';width:22px;height:22px;border-radius:50%;background:var(--accent)}
+#flash{position:absolute;left:0;top:360px;width:1080px;height:1080px;background:#fff;opacity:0}
+</style></head><body>
+<div id="chip"><span>Google Ads × Claude</span></div>
+<div id="title"></div>
+<div id="flash"></div>
+<div id="cap"></div>
+<div id="cta"><div class="s">More Google Ads × Claude tips</div><div class="b">Subscribe</div></div>
+<script>
+const id=new URLSearchParams(location.search).get('id');
+const sc=document.createElement('script'); sc.src='ov/'+id+'.js'; sc.onload=init; document.head.appendChild(sc);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), prog=(t,s,e)=>clamp((t-s)/(e-s));
+const easeOut=p=>1-Math.pow(1-p,3), backOut=p=>{const c=1.7;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
+let chunks=[];
+function init(){
+  const D=window.DATA; document.getElementById('title').innerHTML='<span>'+D.title+'</span>';
+  // caption chunks: break at sentence/clause end or ~26 chars
+  let cur=[];
+  const len=a=>a.map(w=>w[0]).join(' ').length;
+  D.words.forEach((w,i)=>{
+    if(cur.length && len(cur.concat([w]))>30){chunks.push(cur);cur=[];}
+    cur.push(w);
+    if(/[.?!,:;]["”]?$/.test(w[0]) && len(cur)>10){chunks.push(cur);cur=[];}
+  });
+  if(cur.length) chunks.push(cur);
+  window.ready=true;
+}
+const cap=document.getElementById('cap');
+let lastChunk=-1;
+window.seek=function(t){
+  const D=window.DATA;
+  // header
+  const tp=easeOut(prog(t,0.1,0.45));
+  const ch=document.getElementById('chip'); ch.style.opacity=tp; ch.style.transform=`translateY(${(1-tp)*-20}px)`;
+  const ti=document.getElementById('title'); const bp=prog(t,0.15,0.55);
+  ti.style.opacity=clamp(bp*2); ti.style.transform=`scale(${0.85+0.15*backOut(bp)})`;
+  // captions
+  let k=-1;
+  for(let i=0;i<chunks.length;i++){ if(t>=chunks[i][0][1]-0.08) k=i; }
+  if(k>=0 && t>chunks[k][chunks[k].length-1][2]+0.6 && (k==chunks.length-1)) k=-2;
+  if(k!==lastChunk){
+    cap.innerHTML = k>=0 ? chunks[k].map(w=>`<span class="w">${w[0].replace(/^"|"$/g,'').replace(/^“|”$/g,'')}</span>`).join(' ') : '';
+    lastChunk=k;
+  }
+  if(k>=0){
+    const sp=cap.querySelectorAll('.w');
+    chunks[k].forEach((w,i)=>{ sp[i].className='w '+(t>=w[1]-0.03 ? (t<w[2]+0.05?'on':'past') : 'fut'); });
+    const cp=easeOut(prog(t,chunks[k][0][1]-0.08,chunks[k][0][1]+0.07));
+    cap.style.transform=`translateY(${(1-cp)*14}px)`; cap.style.opacity=0.4+0.6*cp;
+  }
+  // CTA
+  const ct=prog(t,D.speech_end-2.2,D.speech_end-1.8), cta=document.getElementById('cta');
+  cta.style.opacity=clamp(ct*2.5); cta.style.transform=`translateY(${(1-easeOut(ct))*60}px) scale(${0.9+0.1*backOut(ct)})`;
+  const b=cta.querySelector('.b'); const pulse=t>D.speech_end-1.2? 1+0.05*Math.sin((t-(D.speech_end-1.2))*9):1; b.style.transform=`scale(${pulse})`;
+  // white flash on cuts
+  let f=0; for(const c of D.cuts){ if(t>=c && t<c+0.12) f=Math.max(f,0.35*(1-(t-c)/0.12)); }
+  document.getElementById('flash').style.opacity=f;
+};
+</script></body></html>

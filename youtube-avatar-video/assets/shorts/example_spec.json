@@ -1,0 +1,9 @@
+[
+ {"id":"s1","v":"video1","title":"AI almost paused my <em>best keywords</em>","ranges":[[0.0,14.0],[25.91,31.59],[66.62,68.58],[84.05,100.33]]},
+ {"id":"s2","v":"video1","title":"Don't paste AI's <em>negative keyword list</em>","ranges":[[147.36,188.46]]},
+ {"id":"s3","v":"video2","title":"Zero conversions. <em>Pause the keyword?</em>","ranges":[[0.3,12.84],[112.83,143.37],[148.04,157.17]]},
+ {"id":"s4","v":"video2","title":"3 questions before you <em>pause a keyword</em>","ranges":[[157.71,187.44],[187.85,200.38]]},
+ {"id":"s5","v":"video3b","title":"One country eating <em>your ad budget?</em>","ranges":[[0.26,3.05],[150.59,172.9]]},
+ {"id":"s6","v":"video3b","title":"Multilingual Google Ads? <em>Do this</em>","ranges":[[3.55,6.97],[111.22,144.72]],"cap":true},
+ {"id":"s7","v":"video3b","title":"Ask Claude this <em>before you change anything</em>","ranges":[[183.53,205.54]]}
+]
